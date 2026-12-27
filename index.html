@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>호시노 = 만두? 포탈서버 로그 분석</title>
+<style>
+:root{color-scheme:light;--surface-1:#ffffff;--panel:#f3f6fa;--text-primary:#191919;--text-secondary:#666666;--line:#e4e4e4;--series-1:#257de0;--link:#1b64be}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--surface-1:#191919;--panel:#22262c;--text-primary:#efefef;--text-secondary:#9c9c9c;--line:#363636;--series-1:#338ced;--link:#84b9f3}}
+:root[data-theme="dark"]{color-scheme:dark;--surface-1:#191919;--panel:#22262c;--text-primary:#efefef;--text-secondary:#9c9c9c;--line:#363636;--series-1:#338ced;--link:#84b9f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-1);color:var(--text-primary);font:16px/1.75 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:32px;line-height:1.3;margin:4px 0 24px;letter-spacing:-.02em}
+h2{font-size:22px;line-height:1.4;margin:56px 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;line-height:1.5;margin:32px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:22px}li{margin:4px 0}
+a{color:var(--link)}code{font:.9em/1 ui-monospace,Consolas,monospace}q{quotes:"“" "”"}
+.meta,.note,.weight,figcaption{color:var(--text-secondary)}.meta,.note,figcaption{font-size:14px}.meta{margin:0}
+.weight{font-weight:400;font-size:14px;margin-left:6px;white-space:nowrap}
+.verdict{background:var(--panel);border-radius:10px;padding:24px 24px 14px}
+.verdict .big{font-size:24px;font-weight:700;line-height:1.4;margin-bottom:8px}
+.scroll{overflow-x:auto;margin:12px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;border-bottom:0}
+.hyp{min-width:600px}.hyp td:first-child{width:34%}
+.hyp td:nth-child(2),.hyp td:nth-child(4),.calc td:first-child{white-space:nowrap}
+figure{margin:24px 0}#chart{position:relative}#chart svg{display:block;width:100%}
+#chart text{font-size:12px;fill:var(--text-secondary)}#chart text.t{font-size:13px;fill:var(--text-primary);font-weight:600}
+#tip{position:absolute;pointer-events:none;background:var(--text-primary);color:var(--surface-1);font-size:13px;line-height:1.4;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .1s}
+summary{cursor:pointer;color:var(--text-secondary);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<p class="meta">포탈서버 로그 분석 · 2026년 12월 27일</p>
+<h1>호시노와 만두는 같은 사람인가</h1>
+
+<section class="verdict">
+<p class="big">같은 사람일 가능성이 매우 높습니다.</p>
+<p>보수적으로 잡아도 <strong>85% 안팎</strong>입니다. 본인 인정이나 IP 일치 같은 직접 증거는 없으므로 확정은 아닙니다.</p>
+<ul>
+<li>만두(<code>Man_Du2</code>)가 12월 11일 채팅에 올린 링크는 호시노(<code>Hosh1no_</code>)의 유튜브 채널이 쓴 댓글이었습니다.</li>
+<li>맞춤법과 오타 버릇, 테토 커버를 만드는 도구, 서버 안에서의 행동도 겹칩니다.</li>
+<li>남은 반론은 하나입니다. 만두가 호시노와 같은 무리에서 노는 지인일 수 있습니다.</li>
+</ul>
+</section>
+
+<h2>같은 사람이라고 볼 근거</h2>
+
+<h3>1. 호시노 채널의 댓글 링크<span class="weight">매우 강함</span></h3>
+<p>12월 11일 21시 12분, 만두는 지금 듣는 노래라며 유튜브 링크를 세 번 올렸습니다. 서버가 자동으로 붙인 제목은 <q>@Hosh1no-f3e님의 댓글</q>이었습니다. 만두는 <q>왜계속댓글링크되냐</q>라고 한 뒤 영상 주소만 다시 올렸고, 다른 사람들이 호시노 이야기를 꺼내자 <q>뭐냐 저사람 아는사람임?</q>이라고 물었습니다.</p>
+<ul>
+<li>이 채널의 이름은 <code>Hosh1no_</code>로, 밴된 닉과 글자까지 같습니다. 12월 7일에 다른 플레이어가 호시노라며 올린 영상도 이 채널의 것입니다.</li>
+<li><a href="https://www.youtube.com/watch?v=obQT9mjmqCE&amp;lc=UgwOGvl471JSt8tpMxl4AaABAg">링크된 댓글</a>은 당시 올라온 지 길어야 5일쯤 된 것이었고, 지금도 좋아요가 1개뿐입니다. 영상 자체는 1년 전 것입니다.</li>
+<li>댓글 하나를 가리키는 주소는 보통 내 댓글에 온 알림을 누르거나, 댓글 옆의 작성 시간을 눌렀을 때 생깁니다. 모르는 사람의 새 댓글을 이렇게 열 일은 드뭅니다.</li>
+<li>이 서버에서 그 영상을 올린 사람은 만두뿐입니다.</li>
+</ul>
+
+<h3>2. 맞춤법, 오타 버릇, 말투<span class="weight">강함</span></h3>
+<p>2025년 12월 플레이어 101명과 최근 플레이어 138명의 채팅을 서로 전부 비교했습니다. 호시노와 가장 비슷한 최근 플레이어는 만두였고, 만두와 가장 비슷한 12월 플레이어도 호시노였습니다. 유행어를 빼고 맞춤법과 오타만 비교해도 양쪽 모두 1위였습니다.</p>
+<figure>
+<div id="chart" role="img" aria-label="말투 유사도 점수 분포. 이름이 다른 계정끼리는 대부분 0점 아래, 같은 계정끼리는 대부분 4점에서 12점 사이이며 호시노와 만두는 10.1점이다."><div id="tip"></div></div>
+<figcaption>이름이 다른 13,893쌍 중 10점을 넘은 것은 5쌍(0.04%)뿐이고, 그중 3쌍은 IP 기록으로도 이어집니다.</figcaption>
+<details><summary>표로 보기</summary><div class="scroll"><table id="tbl"><thead><tr><th>점수</th><th class="n">이름이 다른 계정끼리</th><th class="n">같은 계정끼리</th></tr></thead><tbody></tbody></table></div></details>
+</figure>
+<p>눈에 띄는 버릇을 채팅 1,000줄당 횟수로 비교하면 이렇습니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>버릇</th><th class="n">호시노</th><th class="n">만두</th><th class="n">보통 플레이어</th></tr></thead>
+<tbody>
+<tr><td>띄어쓰기 없이 9글자 이상 이어 쓰기</td><td class="n">29.2</td><td class="n">39.7</td><td class="n">11~15</td></tr>
+<tr><td>‘좃’이라는 표기</td><td class="n">6.4</td><td class="n">3.8</td><td class="n">0</td></tr>
+<tr><td>‘처먹다’, ‘처박다’처럼 ‘처-’를 붙이기</td><td class="n">4.0</td><td class="n">12.4</td><td class="n">0</td></tr>
+<tr><td>‘없’을 ‘ㅇ벗’, ‘잉벗’으로 치는 오타</td><td class="n">1.3</td><td class="n">3.8</td><td class="n">0</td></tr>
+<tr><td>‘ㅅㄱ’로 말 끝내기</td><td class="n">2.9</td><td class="n">2.1</td><td class="n">0</td></tr>
+</tbody></table></div>
+<p class="note">보통 플레이어는 중간값입니다. 0은 절반이 넘는 사람이 한 번도 쓰지 않았다는 뜻입니다.</p>
+
+<h3>3. 테토 커버와 제작 도구<span class="weight">강함</span></h3>
+<p>만두는 10월 2일에 <q>테토로 응디시티 커버가없길래 내가 만들고있어</q>, <q>fl이랑 테토 엄청비싸더라</q>라고 했습니다. 일주일 뒤인 10월 9일에 만들어진 호시노 채널에는 테토 커버가 올라와 있고, 12월 4일 영상 설명에는 FL Studio 21과 Synth V2로 만들었다고 적혀 있습니다. 채팅이 300줄 이상인 413명을 키워드로 검색했을 때, FL로 테토 커버를 만든다고 말한 사람은 만두뿐이었습니다.</p>
+
+<h3>4. 서버 안에서의 행동<span class="weight">보통</span></h3>
+<ul>
+<li><code>/tp</code> 중 민초(<code>MinCho</code>)에게 간 비율이 호시노 15.1%, 만두 15.5%입니다. 보통 플레이어는 0%입니다.</li>
+<li>자주 쓰는 명령어의 구성은 비교한 151명 중 만두가 호시노와 두 번째로 비슷합니다.</li>
+<li>테토를 ‘31살’이라고 놀리는 농담을 호시노는 6번, 만두는 7번 했습니다. 이 농담을 한 번이라도 한 사람은 25명 더 있지만 이만큼 자주 한 사람은 없습니다.</li>
+</ul>
+
+<h2>반대되거나 약한 근거</h2>
+<ul>
+<li><strong>IP가 다릅니다.</strong> 앞 두 자리까지 전부 다르고, 둘을 이어 주는 제3의 계정도 찾지 못했습니다. 다만 같은 계정도 1년이 지나면 39~46%는 이만큼 바뀝니다. 호시노는 밴 사흘 뒤 부계 <code>Cherry_Pastel</code>로 들어오면서 1시간 반 만에 IP를 바꾼 적도 있습니다. 가능성을 절반쯤 깎는 근거이지, 다른 사람이라는 증거는 아닙니다.</li>
+<li><strong>만두는 호시노를 남처럼 말했습니다.</strong> 12월 14일에 부재중 서버 이야기를 하며 호시노를 다른 사람으로 언급했고, 10월 2일에는 <q>나 여기 첨와서 잘몰라겠어</q>라고 했습니다. 정체를 숨기는 사람도 할 수 있는 말이라 무게는 작습니다.</li>
+<li><strong>유행어는 다릅니다.</strong> 호시노는 노무현 밈을 1,000줄당 28번 썼지만 만두는 2번입니다. 호시노가 입에 달고 살던 ‘장타 6년차’ 자랑도 만두에게는 없습니다. 만두가 자주 쓰는 ‘ㅇㄱㅈㅉ’과 ‘하2요’는 호시노에게 거의 없습니다. 이런 표현까지 넣어 비교하면, 만두와 비슷한 사람 순위에서 호시노가 1위에서 2위로 내려갑니다.</li>
+<li><strong>알리바이는 나오지 않았습니다.</strong> 호시노 채널이 영상을 올린 시각 7건과 녹화 시각 1건에 만두는 모두 접속해 있지 않았습니다. 만두의 접속 시간은 전체의 6%뿐이라, 모순이 없다는 정도의 의미만 있습니다.</li>
+<li><strong>활동 시간대는 참고만 할 수준입니다.</strong> 둘 다 21~22시에 가장 활발하고 새벽에도 활동하지만, 서로 다른 사람의 12%도 이 정도로 비슷합니다.</li>
+</ul>
+<p class="note">채팅에서 호시노 시절 IP는 실제 IP가 아니지 않냐는 의문이 나왔지만, 2025년 12월 접속 기록은 전부 실제 IP입니다. 프록시 IP로 기록된 기간은 2026년 1월 초부터 6월 중순까지입니다.</p>
+
+<h2>세 가지 가설로 비교하면</h2>
+<div class="scroll"><table class="hyp">
+<thead><tr><th>확인된 사실</th><th>같은 사람</th><th>같은 무리의 지인</th><th>모르는 사람</th></tr></thead>
+<tbody>
+<tr><td>호시노의 새 댓글 링크를 올림</td><td>자연스러움</td><td>가능. 호시노가 공유한 링크를 눌렀을 수 있음</td><td>거의 불가능</td></tr>
+<tr><td>맞춤법과 오타까지 1위로 비슷함</td><td>자연스러움</td><td>드묾</td><td>거의 불가능</td></tr>
+<tr><td>FL로 테토 커버를 만듦</td><td>자연스러움</td><td>가능</td><td>드묾</td></tr>
+<tr><td>민초에게 가는 비율이 같음</td><td>자연스러움</td><td>드묾</td><td>드묾</td></tr>
+<tr><td>IP가 전혀 다름</td><td>가능</td><td>자연스러움</td><td>자연스러움</td></tr>
+<tr><td>호시노를 남처럼 말함</td><td>가능</td><td>자연스러움</td><td>자연스러움</td></tr>
+</tbody></table></div>
+<p>모르는 사람이라는 가설은 사실상 탈락입니다. 실제로 겨루는 것은 ‘같은 사람’과 ‘지인’ 두 가지입니다.</p>
+
+<h2>85%는 어떻게 나왔나</h2>
+<p>만두에게 가장 유리한 ‘지인’ 가설을 상대로 놓고, 측정값도 일부러 낮춰 계산했습니다. 배수에는 분석자의 판단이 들어가 있으므로 정밀한 확률이 아니라 대략의 크기로 봐 주세요.</p>
+<div class="scroll"><table class="calc">
+<thead><tr><th>단계</th><th class="n">같은 사람 : 지인</th><th>그렇게 잡은 이유</th></tr></thead>
+<tbody>
+<tr><td>출발점</td><td class="n">1 : 10</td><td>새 계정으로 이 서버에 올 만한 호시노의 지인을 10명으로 가정</td></tr>
+<tr><td>말투와 오타</td><td class="n">× 20</td><td>측정값은 180배 이상이지만, 지인끼리는 말투가 닮으므로 크게 깎음</td></tr>
+<tr><td>IP가 다름</td><td class="n">× 0.43</td><td>측정값 그대로</td></tr>
+<tr><td>서버 안 행동</td><td class="n">× 3</td><td>측정값은 6~15배이지만 표본이 적어 깎음</td></tr>
+<tr><td>댓글 링크</td><td class="n">× 3</td><td>지인이라면 링크를 받아서 열었을 수도 있음</td></tr>
+<tr><td>커버 제작 도구</td><td class="n">× 1.5</td><td>같은 테토 모임이라면 흔한 조합</td></tr>
+<tr><td>본인의 말</td><td class="n">× 0.5</td><td>호시노를 남처럼 말한 점을 반영</td></tr>
+<tr class="total"><td>결과</td><td class="n">5.8 : 1</td><td>약 85%</td></tr>
+</tbody></table></div>
+<p>지인이라는 가정을 빼고, 호시노의 마지막 밴 이후 새로 들어온 활발한 계정 141개를 후보로 놓고 계산하면 90%대 중반이 나옵니다.</p>
+
+<h2>말투 비교를 얼마나 믿을 수 있나</h2>
+<ul>
+<li>같은 계정의 2025년 12월 채팅과 최근 채팅 44쌍으로 시험했습니다. 같은 계정 쌍이 다른 계정 쌍보다 높은 점수를 받은 비율은 99%입니다.</li>
+<li>호시노–만두를 빼고 점수가 8을 넘은 다른 이름 쌍은 11개입니다. 7개는 계정 고유번호나 IP로 같은 사람임이 사실상 확인됐고, 4개는 여러 명이 쓰는 IP만 겹칩니다. 이 점수대에서 IP 연결이 전혀 없는 쌍은 호시노–만두뿐입니다.</li>
+<li>말투는 흉내 낼 수 있습니다. 확인된 부계 <code>Cherry_Pastel</code>은 이 방법으로 호시노가 1위가 아니라 2위였습니다. 당시 본인이 다른 플레이어의 말투를 따라 하고 있다고 말했습니다.</li>
+<li>말이 거칠다고 다 걸리지는 않습니다. 8월에 호시노로 의심받았던 다른 계정은 422개 중 156위였습니다.</li>
+</ul>
+
+<h2>확정하려면</h2>
+<ol>
+<li><strong>동시 접속 기록 찾기.</strong> 이 결론을 뒤집을 수 있는 가장 확실한 방법입니다. 부재중 서버나 중갤 쪽 서버에서 호시노(현재 닉 <code>Ra2p</code>로 알려짐)가 채팅한 시각을 받아, 그때 만두가 포탈서버에서 채팅 중이었는지 대조하면 됩니다.</li>
+<li><strong>만두에게 직접 묻기.</strong> 12월 11일에 올린 링크가 본인 댓글이었는지 물어보는 것이 가장 빠릅니다.</li>
+<li><strong>디스코드 계정 확인하기.</strong> 호시노가 운영하는 테토 디스코드에 만두가 별도 계정으로 활동하고 있다면 지인 가설에 힘이 실립니다.</li>
+</ol>
+
+<h2>분석 범위</h2>
+<ul>
+<li>로그 파일 1,078개, 약 1,437만 줄을 모두 처리했습니다. 기간은 2025년 10월 6일부터 2026년 12월 27일 15시 14분까지입니다.</li>
+<li>전체 로그는 프로그램으로 읽었고, 두 사람의 채팅과 호시노가 언급된 대화는 골라서 직접 읽었습니다.</li>
+<li>유튜브는 공개된 제목, 설명, 날짜, 댓글만 확인했습니다.</li>
+<li>서버 파일은 이 분석을 위해 읽기만 했습니다. IP 주소는 보고서에 적지 않았습니다.</li>
+</ul>
+</main>
+<script>
+const LO=-18,HI=14,D=[41,155,529,1117,2773,3665,3176,1692,552,116,34,14,18,6,5,0],S=[0,0,0,0,0,1,0,0,1,1,4,10,8,8,9,2],HM=10.06;
+const box=document.getElementById('chart'),tip=document.getElementById('tip'),NS='http://www.w3.org/2000/svg';
+const neg=v=>String(v).replace('-','−'),range=i=>i===0?'−16점 미만':`${neg(LO+2*i)}~${neg(LO+2*i+2)}점`;
+const sum=a=>a.reduce((x,y)=>x+y,0),pct=(n,t)=>{const p=100*n/t;return (n&&p<.1?p.toFixed(2):p.toFixed(1))+'%'};
+function add(p,tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+function draw(){
+  box.querySelector('svg')?.remove();
+  const w=box.clientWidth,L=38,R=8,ph=112,x=v=>L+(v-LO)/(HI-LO)*(w-L-R),tops=[48,212],H=372;
+  const s=add(box,'svg',{height:H,viewBox:`0 0 ${w} ${H}`});
+  [['이름이 다른 계정끼리 · 13,893쌍',D],['같은 계정의 작년 12월과 최근 · 44쌍',S]].forEach(([name,a],k)=>{
+    const y0=tops[k]+ph,y=p=>y0-p/30*ph,t=sum(a);
+    add(s,'text',{x:0,y:tops[k]-14,class:'t'},name);
+    [0,10,20,30].forEach(g=>{add(s,'line',{x1:L,x2:w-R,y1:y(g),y2:y(g),stroke:'var(--line)'});add(s,'text',{x:L-6,y:y(g)+4,'text-anchor':'end'},g+'%')});
+    a.forEach((n,i)=>{
+      const a0=x(LO+2*i)+1,a1=x(LO+2*i+2)-1,h=100*n/t/30*ph,r=Math.min(4,h);
+      if(n)add(s,'path',{d:`M${a0},${y0}V${y0-h+r}Q${a0},${y0-h} ${a0+r},${y0-h}H${a1-r}Q${a1},${y0-h} ${a1},${y0-h+r}V${y0}Z`,fill:'var(--series-1)'});
+      const hit=add(s,'rect',{x:a0-1,y:tops[k],width:a1-a0+2,height:ph,fill:'transparent'});
+      const show=()=>{tip.textContent=`${range(i)}: ${n.toLocaleString()}쌍 (${pct(n,t)})`;tip.style.opacity=1;const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(w-tw,(a0+a1)/2-tw/2))+'px';tip.style.top=Math.max(0,y0-h-40)+'px'};
+      hit.addEventListener('pointerenter',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>tip.style.opacity=0);
+    });
+  });
+  const X=x(HM),end=tops[1]+ph;
+  add(s,'line',{x1:X,x2:X,y1:20,y2:end,stroke:'var(--text-secondary)','stroke-width':1.5,'stroke-dasharray':'6 4','pointer-events':'none'});
+  add(s,'text',{x:Math.min(X,w-52),y:13,'text-anchor':'middle',class:'t'},'호시노–만두 10.1');
+  for(let v=-16;v<=12;v+=4)add(s,'text',{x:x(v),y:end+18,'text-anchor':'middle'},neg(v));
+  add(s,'text',{x:(L+w-R)/2,y:end+40,'text-anchor':'middle'},'말투 유사도 점수 (오른쪽일수록 비슷함)');
+}
+const tb=document.querySelector('#tbl tbody');
+D.forEach((n,i)=>{const r=tb.insertRow();[range(i),`${n.toLocaleString()} (${pct(n,sum(D))})`,`${S[i]} (${pct(S[i],sum(S))})`].forEach((t,j)=>{const c=r.insertCell();c.textContent=t;if(j)c.className='n'})});
+new ResizeObserver(draw).observe(box);draw();
+</script>
+</body>
+</html>
